@@ -1009,7 +1009,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const sq = { hit: "🟩", near: "🟨", miss: "⬜" };
     const row = state.events.map(ev => ev.kind === "skip" ? "⬛" : sq[ev.result]).join("");
     const score = state.status === "won" ? `${state.revealed}/${MAX}` : `X/${MAX}`;
-    return `Generdle #${CASE.number} ${score}\n${row}\nhttps://generdle.com`;
+    return `Generdle #${CASE.number} ${score}\n${row}\nhttps://generdle.org`;
   }
   function renderReveal() {
     const r = CASE.reveal, won = state.status === "won";
