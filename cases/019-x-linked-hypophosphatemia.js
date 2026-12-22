@@ -4,11 +4,9 @@ GENERDLE_CASES.push(
     {
       answer: "m0020720",
       chromosome: "X",
-      // other names for XLH that the answer list keeps separate, plus the other inherited rickets
-      yellow: ["m0010619", "m0000044", "m0008660", "m0009430", "m0013219", "m0009431", "m0010358", "m0010810"],
+      // the other inherited rickets
+      yellow: ["m0008660", "m0009430", "m0013219", "m0009431", "m0010358", "m0010810"],
       notes: {
-        m0010619: "So close: that's another name for XLH. We were looking for X-linked hypophosphatemic rickets.",
-        m0000044: "So close: that's the umbrella group. We were looking for the X-linked, PHEX form.",
         m0008660: "Close: the same rickets from too much FGF23, but autosomal dominant hypophosphatemic rickets is caused by FGF23 itself, not PHEX.",
         m0009430: "Close: the same FGF23-driven rickets, but autosomal recessive and caused by DMP1, not PHEX.",
         m0013219: "Close: the same FGF23-driven rickets, but autosomal recessive and caused by ENPP1, not PHEX.",
