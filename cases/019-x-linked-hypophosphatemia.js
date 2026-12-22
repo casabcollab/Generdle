@@ -4,16 +4,11 @@ GENERDLE_CASES.push(
     {
       answer: "m0020720",
       chromosome: "X",
-      // the other inherited rickets
-      yellow: ["m0008660", "m0009430", "m0013219", "m0009431", "m0010358", "m0010810"],
+      // all inherited rickets are one answer ("Hereditary rickets"); these are the closest other conditions
+      yellow: ["m0018570", "m0015612"],
       notes: {
-        m0008660: "Close: the same rickets from too much FGF23, but autosomal dominant hypophosphatemic rickets is caused by FGF23 itself, not PHEX.",
-        m0009430: "Close: the same FGF23-driven rickets, but autosomal recessive and caused by DMP1, not PHEX.",
-        m0013219: "Close: the same FGF23-driven rickets, but autosomal recessive and caused by ENPP1, not PHEX.",
-        m0009431: "Close: another phosphate-wasting rickets, but HHRH is recessive (SLC34A3), and calcitriol is high, so kids have too much calcium in the urine.",
-        m0010358: "Close: Dent disease can cause rickets, but it's an X-linked recessive kidney tubule disorder with protein and calcium in the urine, not PHEX.",
-        m0010810: "Close: an inherited rickets that looks like the vitamin D-deficiency kind, but it's a recessive problem activating vitamin D, not a PHEX variant.",
-        m0018570: "Not quite: hypophosphatasia also causes rickets and bowed legs, but it's low alkaline phosphatase (ALPL), not phosphate wasting."
+        m0018570: "Close: hypophosphatasia also causes rickets and bowed legs, but it's low alkaline phosphatase (ALPL), not phosphate wasting from too much FGF23.",
+        m0015612: "Close: Dent disease can cause phosphate-wasting rickets too, but it's an X-linked recessive kidney tubule disorder with protein and calcium in the urine, not PHEX."
       },
       hints: [
         { type: "referral",
@@ -32,11 +27,11 @@ GENERDLE_CASES.push(
       reveal: {
         name: "X-linked hypophosphatemia",
         alt: "X-linked hypophosphatemic rickets (PHEX)",
-        // "Tim": an original pixel boy (not any film's version) in a snowy night street. He limps in on a crutch
-        // with bowed legs and leg irons, picks up a glowing phosphate (P) item, his legs straighten, the crutch
+        // "Tim": an original pixel boy (not any film's version) in a snowy night street. He walks in on a crutch
+        // with leg braces, picks up a glowing phosphate (P) item, the braces fade, the crutch
         // falls, and he hops while the caption reads "God bless us, every one!"
         art: function (host, { tok }) {   // this case's animation
-          host.innerHTML = `<div role="img" aria-label="Animation: a snowy night street. A small boy with bowed legs, leg braces and a crutch limps along, picks up a glowing phosphate item, and his legs straighten. He drops the crutch and hops happily while the caption reads God bless us, every one." style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          host.innerHTML = `<div role="img" aria-label="Animation: a snowy night street. A small boy with leg braces and a crutch walks along and picks up a glowing phosphate item, and his braces fade away. He drops the crutch and hops happily while the caption reads God bless us, every one." style="display:flex;flex-direction:column;align-items:center;gap:6px">
               <canvas width="120" height="70"></canvas>
               <div class="tt-cap" style="font-family:var(--font-pixel-small);font-size:11px;letter-spacing:.05em;min-height:1.4em;text-align:center;color:var(--ink)"></div>
             </div>`;
@@ -86,8 +81,8 @@ GENERDLE_CASES.push(
               scenery();
               // walk in with a limp, then the phosphate pickup, then legs straighten and he hops
               const cx = f < 50 ? 12 + f * 0.9 : 57;
-              const bow = f < 56 ? 1 : f < 86 ? 1 - (f - 56) / 30 : 0;
-              const braces = bow;
+              const bow = 0;   // legs always drawn straight
+              const braces = f < 56 ? 1 : f < 86 ? 1 - (f - 56) / 30 : 0;
               const hasCrutch = f < 72;
               let bob = f < 50 ? ((f % 6) < 3 ? 0 : 1) : 0;
               if (f >= 96 && f < 140) bob = -Math.round(Math.abs(Math.sin((f - 96) * 0.35)) * 4);
